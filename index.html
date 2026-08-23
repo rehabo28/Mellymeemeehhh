@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>THE EX FILE ☠️</title>
+
+<style>
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #29231d 0%,
+            #11100f 48%,
+            #050505 78%,
+            #000000 100%
+        );
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    color: #c9b8a5;
+
+    text-align: center;
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   MAIN BOX
+========================= */
+
+.box {
+    width: 90%;
+    max-width: 520px;
+
+    min-height: 350px;
+
+    padding: 32px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20,18,16,.98),
+            rgba(7,7,7,.98)
+        );
+
+    border: 1px solid #594532;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 0 35px rgba(0,0,0,.95),
+        0 0 80px rgba(0,0,0,.6),
+        inset 0 0 35px rgba(90,60,35,.08);
+
+    position: relative;
+}
+
+
+/* =========================
+   SCREENS
+========================= */
+
+.screen {
+    display: none;
+
+    width: 100%;
+
+    animation:
+        appear .65s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+
+/* =========================
+   TEXT
+========================= */
+
+h1 {
+    margin: 0 0 20px;
+
+    color: #c2b3a2;
+
+    font-size: 28px;
+
+    letter-spacing: .5px;
+
+    text-shadow:
+        0 0 12px rgba(180,150,110,.15);
+}
+
+h2 {
+    color: #806b56;
+
+    letter-spacing: 3px;
+}
+
+p {
+    margin: 12px 0;
+
+    color: #929292;
+
+    font-size: 17px;
+
+    line-height: 1.75;
+}
+
+.small {
+    color: #5d554d;
+
+    font-size: 12px;
+
+    letter-spacing: 1.8px;
+
+    line-height: 1.7;
+}
+
+.warning {
+    margin-bottom: 15px;
+
+    color: #80664d;
+
+    font-size: 13px;
+
+    letter-spacing: 3px;
+}
+
+
+/* =========================
+   AMJAD INFO
+========================= */
+
+.amjad-name {
+    color: #c5b19a;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    margin-top: 5px;
+}
+
+.facebook-name {
+    color: #746556;
+
+    font-size: 14px;
+
+    margin-top: 5px;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    border: 1px solid #5a4632;
+
+    padding: 14px 26px;
+
+    margin: 10px 5px 0;
+
+    border-radius: 6px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4b3522,
+            #17100b
+        );
+
+    color: #d0bda7;
+
+    font-size: 16px;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 15px rgba(80,50,25,.25),
+        inset 0 0 12px rgba(0,0,0,.7);
+
+    transition:
+        transform .2s ease,
+        background .2s ease,
+        box-shadow .2s ease;
+}
+
+button:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #61472d,
+            #1b130d
+        );
+
+    box-shadow:
+        0 0 20px rgba(110,70,35,.35);
+
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+
+/* =========================
+   LOADING
+========================= */
+
+.loading {
+    width: 100%;
+
+    height: 8px;
+
+    margin: 25px 0;
+
+    overflow: hidden;
+
+    background: #151515;
+
+    border: 1px solid #382e27;
+}
+
+.loadingBar {
+    width: 0;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #493523,
+            #76563a
+        );
+
+    animation:
+        load 3s forwards;
+}
+
+
+/* =========================
+   MEME AREA
+========================= */
+
+.meme {
+    width: 100%;
+
+    min-height: 180px;
+
+    margin: 18px 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 7px;
+
+    border: 1px solid #342a23;
+
+    background: #090909;
+
+    box-shadow:
+        inset 0 0 25px rgba(0,0,0,.9);
+}
+
+.meme-placeholder {
+    font-size: 90px;
+}
+
+
+/* =========================
+   FINAL
+========================= */
+
+.final {
+    font-size: 36px;
+
+    font-weight: bold;
+
+    line-height: 1.3;
+
+    color: #b9a48c;
+
+    text-shadow:
+        0 0 15px rgba(150,110,70,.25);
+}
+
+.fake {
+    margin-top: 18px;
+
+    color: #66594d;
+
+    font-size: 12px;
+
+    letter-spacing: 1.5px;
+}
+
+
+/* =========================
+   SPECIAL JOKES
+========================= */
+
+.joke {
+    margin: 20px 0;
+
+    padding: 15px;
+
+    border-left: 2px solid #57412d;
+
+    border-right: 2px solid #57412d;
+
+    color: #9c8a77;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    background: rgba(80,55,35,.04);
+}
+
+
+/* =========================
+   SHAKE
+========================= */
+
+.shake {
+    animation: shake .35s;
+}
+
+
+/* =========================
+   FALLING EMOJIS
+========================= */
+
+.emojiRain {
+    position: fixed;
+
+    top: -50px;
+
+    pointer-events: none;
+
+    z-index: 100;
+
+    animation:
+        fall linear forwards;
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(20px);
+
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+        filter: blur(0);
+    }
+}
+
+
+@keyframes load {
+
+    0% {
+        width: 0%;
+    }
+
+    70% {
+        width: 99%;
+    }
+
+    84% {
+        width: 17%;
+    }
+
+    100% {
+        width: 100%;
+    }
+}
+
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-7px);
+    }
+
+    75% {
+        transform: translateX(7px);
+    }
+}
+
+
+@keyframes fall {
+
+    to {
+        transform:
+            translateY(110vh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="box" id="mainBox">
+
+
+    <!-- =========================
+         SCREEN 1
+    ========================== -->
+
+    <div class="screen active" id="screen1">
+
+        <div class="warning">
+            ⚠️ CLASSIFIED FILE ⚠️
+        </div>
+
+        <h1>
+            THE EX FILE
+        </h1>
+
+        <p>
+            Subject:
+        </p>
+
+        <div class="amjad-name">
+            أمجد
+        </div>
+
+        <div class="facebook-name">
+            أمجد حفظه الله ورعاه
+        </div>
+
+        <p class="small">
+            ACCESS REQUIRES QUESTIONABLE DECISIONS
+        </p>
+
+        <button onclick="next(2)">
+            OPEN FILE ☠️
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         SCREEN 2
+    ========================== -->
+
+    <div class="screen" id="screen2">
+
+        <h1>
+            Why are you here? 🗿
+        </h1>
+
+        <p>
+            Be honest.
+        </p>
+
+        <div class="joke">
+            أمجد حفظه الله ورعاه...
+            <br>
+            تم رصد دخولك إلى الملف بنجاح. 👁️
+        </div>
+
+        <button onclick="next(3)">
+            I was bored
+        </button>
+
+        <button onclick="next(3)">
+            I was curious
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         SCREEN 3
+    ========================== -->
+
+    <div class="screen" id="screen3">
+
+        <h1>
+            Interesting excuse... 🕷️
+        </h1>
+
+        <p>
+            Processing your explanation.
+        </p>
+
+        <div class="loading">
+
+            <div class="loadingBar"></div>
+
+        </div>
+
+        <p class="fake">
+            ANALYSIS: QUESTIONABLE.
+        </p>
+
+        <div class="joke">
+
+            أراقبك... 👁️
+            <br><br>
+
+            وأعلم أنك تفكر في الليل بجمالي...
+            <br>
+
+            وفي النهار بغبائي. 💀
+
+        </div>
+
+        <button onclick="next(4)">
+            Continue
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         SCREEN 4
+    ========================== -->
+
+    <div class="screen" id="screen4">
+
+        <h1>
+            FIRST EVIDENCE ☠️
+        </h1>
+
+        <div class="meme">
+
+            <div class="meme-placeholder">
+                💀
+            </div>
+
+        </div>
+
+        <p>
+            Bro really thought
+            <br>
+            nobody remembered.
+        </p>
+
+        <div class="joke">
+
+            لا تحاول الإنكار...
+            <br>
+            الملف يحتوي على الأدلة. 🗿
+
+        </div>
+
+        <button onclick="next(5)">
+            Unfortunately, yes
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         SCREEN 5
+    ========================== -->
+
+    <div class="screen" id="screen5">
+
+        <h1>
+            DECISION ANALYSIS
+        </h1>
+
+        <p>
+            Reviewing your life choices...
+        </p>
+
+        <div class="loading">
+
+            <div class="loadingBar"></div>
+
+        </div>
+
+        <p class="fake">
+            RESULT: WHY DID YOU DO THAT?
+        </p>
+
+        <div class="joke">
+
+            تم تحليل قراراتك بالكامل.
+            <br><br>
+
+            النتيجة:
+            <br>
+
+            حتى الذكاء الاصطناعي استسلم. 😭
+
+        </div>
+
+        <button onclick="next(6)">
+            See the results
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         SCREEN 6
+    ========================== -->
+
+    <div class="screen" id="screen6">
+
+        <h1>
+            FINAL REPORT 🗿
+        </h1>
+
+        <p>
+            Intelligence: questionable.
+            <br>
+            Decisions: questionable.
+            <br>
+            Survival skills: surprisingly good.
+        </p>
+
+        <div class="joke">
+
+            تم رصدك أيضًا وأنت تفتح فايسبوك
+            <br>
+            ثم تتظاهر أنك لم ترَ شيئًا. 👁️
+
+        </div>
+
+        <button onclick="next(7)">
+            Show verdict ☠️
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         SCREEN 7
+    ========================== -->
+
+    <div class="screen" id="screen7">
+
+        <div class="final">
+
+            YOU ARE
+            <br>
+
+            OFFICIALLY...
+
+        </div>
+
+        <p style="font-size:35px;">
+
+            ANNOYING. 💀
+
+        </p>
+
+        <div class="joke">
+
+            لكن بطريقة ما...
+            <br>
+
+            ما زلت تتحمل هذا الرابط. 😭
+
+        </div>
+
+        <button onclick="next(8)">
+            OK BRO 😭
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         SCREEN 8
+    ========================== -->
+
+    <div class="screen" id="screen8">
+
+        <h1>
+            WAIT. 👁️
+        </h1>
+
+        <p>
+            The file wasn't finished.
+        </p>
+
+        <div class="joke">
+
+            هل ظننت فعلًا أنني سأتركك تخرج بهذه السرعة؟ 🗿
+
+        </div>
+
+        <button onclick="next(9)">
+            One last thing...
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         SCREEN 9
+    ========================== -->
+
+    <div class="screen" id="screen9">
+
+        <h1>
+            THE ACTUAL CONCLUSION
+        </h1>
+
+        <p>
+            Despite all the evidence...
+            <br><br>
+
+            you're still here.
+        </p>
+
+        <div class="joke">
+
+            في الليل:
+            <br>
+
+            يفكر بجمالي. 🌚
+            <br><br>
+
+            في النهار:
+            <br>
+
+            يحاول فهم غبائي. ☀️💀
+
+        </div>
+
+        <p style="font-size:30px;">
+            😭💀😭💀😭
+        </p>
+
+        <button onclick="next(10)">
+            END THIS
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         SCREEN 10
+    ========================== -->
+
+    <div class="screen" id="screen10">
+
+        <div class="final">
+            CONGRATULATIONS.
+        </div>
+
+        <p>
+            You just wasted several minutes
+            <br>
+            opening a suspicious link.
+        </p>
+
+        <div class="joke">
+
+            إذا وصلت إلى هنا...
+            <br>
+
+            فأنت رسميًا شريك في الجريمة. ☠️
+
+        </div>
+
+        <p style="font-size:35px;">
+            🗿
+        </p>
+
+        <button onclick="next(11)">
+            I regret everything
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         SCREEN 11
+    ========================== -->
+
+    <div class="screen" id="screen11">
+
+        <h1>
+            GOOD.
+        </h1>
+
+        <p>
+            That's exactly what the file wanted.
+        </p>
+
+        <p class="small">
+            FILE CLOSED.
+        </p>
+
+        <div class="joke">
+
+            أمجد حفظه الله ورعاه...
+            <br><br>
+
+            شكرًا على تعاونك مع التحقيق. 🗿
+
+        </div>
+
+        <button onclick="finish()">
+            DELETE EVIDENCE ☠️
+        </button>
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+/* =========================
+   SCREEN NAVIGATION
+========================= */
+
+function next(number) {
+
+    const screens =
+        document.querySelectorAll(".screen");
+
+    screens.forEach(screen => {
+
+        screen.classList.remove("active");
+
+    });
+
+
+    const target =
+        document.getElementById(
+            "screen" + number
+        );
+
+
+    if (target) {
+
+        target.classList.add("active");
+
+    }
+
+
+    const box =
+        document.getElementById("mainBox");
+
+
+    box.classList.remove("shake");
+
+
+    void box.offsetWidth;
+
+
+    box.classList.add("shake");
+
+}
+
+
+/* =========================
+   FINAL DELETE
+========================= */
+
+function finish() {
+
+    const box =
+        document.getElementById("mainBox");
+
+
+    box.innerHTML = `
+
+        <div class="screen active">
+
+            <div class="final">
+                FILE DELETED.
+            </div>
+
+            <p>
+                Nothing happened.
+                <br>
+                You saw nothing.
+            </p>
+
+            <p style="font-size:35px;">
+                🗿💀
+            </p>
+
+            <p class="small">
+                GOODBYE, SUBJECT.
+            </p>
+
+        </div>
+
+    `;
+
+
+    createRain();
+
+}
+
+
+/* =========================
+   DARK EMOJI RAIN
+========================= */
+
+function createRain() {
+
+    const emojis = [
+
+        "💀",
+        "🗿",
+        "☠️",
+        "🕷️",
+        "🕸️",
+        "😭"
+
+    ];
+
+
+    for (let i = 0; i < 45; i++) {
+
+        setTimeout(() => {
+
+            const item =
+                document.createElement("div");
+
+
+            item.className =
+                "emojiRain";
+
+
+            item.innerHTML =
+                emojis[
+                    Math.floor(
+                        Math.random() *
+                        emojis.length
+                    )
+                ];
+
+
+            item.style.left =
+                Math.random() * 100 + "vw";
+
+
+            item.style.fontSize =
+                (18 + Math.random() * 25)
+                + "px";
+
+
+            item.style.animationDuration =
+                (2 + Math.random() * 3)
+                + "s";
+
+
+            document.body.appendChild(item);
+
+
+            setTimeout(() => {
+
+                item.remove();
+
+            }, 5000);
+
+
+        }, i * 70);
+
+    }
+
+}
+
+</script>
+
+</body>
+          </html>
